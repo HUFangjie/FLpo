@@ -1,0 +1,38 @@
+experiment:
+  name: "mnist_fedavg_clean"
+  seed: 42
+  rounds: 5
+  device: "auto"
+federated:
+  num_clients: 20
+  frac_participate: 0.2
+  local_epochs: 1
+  batch_size: 64
+  lr: 0.01
+dataset:
+  name: "mnist"
+  config:
+    root: "./data"
+partitioner:
+  name: "iid"
+  config: {}
+model:
+  name: "cnn_mnist"
+  config: {}
+trainer:
+  name: "sgd_trainer"
+  config:
+    momentum: 0.0
+aggregator:
+  name: "fedavg"
+  config: {}
+attack:
+  name: "none"
+  config:
+    attacker_frac: 0.0
+defense:
+  name: "none"
+  config: {}
+metrics:
+  - name: "basic"
+    config: {}

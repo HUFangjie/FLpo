@@ -1,0 +1,41 @@
+experiment:
+  name: "mnist_fedavg_signflip"
+  seed: 42
+  rounds: 5
+  device: "auto"
+federated:
+  num_clients: 20
+  frac_participate: 0.2
+  local_epochs: 1
+  batch_size: 64
+  lr: 0.01
+dataset:
+  name: "mnist"
+  config:
+    root: "./data"
+partitioner:
+  name: "dirichlet"
+  config:
+    alpha: 0.5
+model:
+  name: "cnn_mnist"
+  config: {}
+trainer:
+  name: "sgd_trainer"
+  config:
+    momentum: 0.0
+aggregator:
+  name: "fedavg"
+  config: {}
+attack:
+  name: "sign_flip"
+  config:
+    attacker_frac: 0.2
+    scale: 1.0
+defense:
+  name: "norm_clipping"
+  config:
+    max_norm: 50.0
+metrics:
+  - name: "basic"
+    config: {}
